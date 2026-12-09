@@ -1,0 +1,99 @@
+paths:
+  raw_dir: "data/gee_raw"
+  processed_dir: "data/processed_multisource"
+  fes_dir: "data/fes2022"
+sites:
+  - "gaoqiao_shankou"
+  - "maipo_futian"
+  - "sundarbans_west"
+coastal_refs:
+  sundarbans_west: [88.90, 21.50]
+  gaoqiao_shankou: [109.68, 21.42]
+  maipo_futian: [113.92, 22.42]
+audit:
+  stride: 1
+  require_pass: true
+coastal_conn:
+  seed_min_px: 10000
+  seed_min_jrc_mean: 60.0
+  fallback_min_jrc_mean: 50.0
+  low_dem_max_m: 8.0
+  jrc_open_water_min: 80.0
+  jrc_conduct_min: 5.0
+  dem_nodata: -32768
+  dem_scale: 0.01
+  pixel_size_m: 10.0
+spatial_split:
+  n_strips: 5
+  strip_pattern: ["train", "val", "train", "test", "train"]
+  buffer_px: 16
+  patch_size: 128
+  stride_train: 64
+  stride_eval: 128
+temporal_split:
+  block_days: 14.0
+  ratios:
+    train: 0.60
+    val: 0.20
+    test: 0.20
+tidal_lag:
+  lag_min_h: -3.5
+  lag_max_h: 3.5
+  lag_step_h: 0.5
+  min_probe_px: 1000
+  min_s2_scenes: 4
+  min_s1_scenes: 5
+  dh_dt_half_window_h: 0.5
+  min_identifiable_score: 0.25
+  min_margin_over_zero: 0.05
+  max_sensor_peak_diff_h: 1.5
+  min_sensor_peak_score: 0.15
+  astro_ref_start_utc: "2022-01-01T00:00:00Z"
+  astro_ref_hours: 17520
+s1:
+  nodata_int16: -32768
+  scale: 0.01
+  norm_clip: 5.0
+s2_ref:
+  write_s2_refl: true
+  reserve_s2_ref_eval: true
+  min_clear6_frac: 0.90
+  relaxed_clear6_frac: 0.80
+  min_dh_dt_mh: -0.15
+  refl_nodata_int16: -32768
+  refl_int16_scale: 10000.0
+  refl_int16_max: 15000
+labels:
+  ignore_index: 255
+  min_clear_abs: 6
+  min_clear_frac: 0.4
+  c0_hydro_min: 0.90
+  c1_hydro_min: 0.05
+  c1_min_water_cnt: 2
+  c1_ndvi_max: 0.30
+  c2_hydro_min: 0.05
+  c2_min_water_cnt: 2
+  mndwi_water_min: 0.0
+  vis_mean_max: 0.15
+  s2_refl_scale: 0.0001
+donor_matching:
+  max_delta_h_m: 0.25
+  max_delta_t_days: 365.0
+  slack_dh_dt_mh: 0.08
+  dh_scale_m: 0.15
+  dt_scale_days: 365.0
+  min_eval_matched: 2
+  min_eval_unique_donors: 2
+dataset:
+  s2_qc_filter: "usable"
+  include_static_canopy_prior: false
+  include_s2_ref: true
+  s2_ref_train_policy: "train_pool"
+  mono_min_delta_h_m: 0.30
+  temporal_stack_len: 8
+  num_workers: 0
+  pin_memory: false
+zarr:
+  chunk_hw: 128
+  compressor: "zstd"
+  clevel: 3

@@ -1,0 +1,12 @@
+engine: darwin
+tide:
+  cartesian:
+    paths:
+      M2: fes2022b/ocean_tide_extrapolated/m2_fes2022.nc
+      S2: fes2022b/ocean_tide_extrapolated/s2_fes2022.nc
+      N2: fes2022b/ocean_tide_extrapolated/n2_fes2022.nc
+      K1: fes2022b/ocean_tide_extrapolated/k1_fes2022.nc
+      K2: fes2022b/ocean_tide_extrapolated/k2_fes2022.nc
+      O1: fes2022b/ocean_tide_extrapolated/o1_fes2022.nc
+      P1: fes2022b/ocean_tide_extrapolated/p1_fes2022.nc
+      Q1: fes2022b/ocean_tide_extrapolated/q1_fes2022.nc

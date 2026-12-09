@@ -1,0 +1,71 @@
+preset: null
+paths:
+  processed_dir: "data/processed_multisource"
+  runs_dir: "runs"
+protocol: "pooled"
+sites:
+  - "gaoqiao_shankou"
+  - "maipo_futian"
+  - "sundarbans_west"
+target_site: null
+data:
+  s2_qc_filter: "usable"
+  temporal_stack_len: 6
+  eval_stack_len: 8
+  train_stack_sampling: "tide_stratified"
+  mono_min_delta_h_m: 0.30
+  max_mono_pairs_per_patch: 32
+  cache_in_memory: true
+  include_s2_ref: true
+  force_drop_s2: false
+  s2_ref_train_policy: "train_pool"
+  s2_drop_prob: 0.40
+  s2_cutout_prob: 0.30
+  s2_jitter_prob: 0.50
+  num_workers: 0
+  pin_memory: false
+model:
+  name: "tdt_ms_unified"
+  film_scope: "decoder_inund_only"
+  pretrained: true
+  freeze_backbone_bn: true
+  fpn_channels: 128
+  tide_hidden: 64
+loss:
+  lambda_inund: 3.0
+  lambda_zone: 1.0
+  lambda_hydro: 1.0
+  hydro_intertidal_weight: 2.5
+  lambda_tide_aux: 0.0
+  lambda_mono: 0.10
+  lambda_mono_real: 0.10
+  lambda_mono_cf: 0.05
+  mono_real_eps: 0.01
+  mono_cross_phase_weight: 0.0
+  zone_weight_power: 0.5
+  zone_weight_min: 0.5
+  zone_weight_max: 5.0
+train:
+  seed: 42
+  epochs: 40
+  batch_size: 4
+  eval_batch_size: 4
+  lr: 3.0e-4
+  weight_decay: 1.0e-2
+  grad_clip_norm: 1.0
+  patience: 8
+  mono_warmup_epochs: 2
+  amp_enabled: true
+eval:
+  eval_seed: 42
+  mvr_eps: 0.01
+  max_sweep_patches_per_site: 16
+  val_tide_guard_enabled: true
+  val_tide_guard_max_mvr: 0.05
+baselines:
+  sar_zero_param:
+    vv_thr: -16.0
+    vh_thr: -22.0
+    scale: 2.0
+  sar_linear_stat:
+    max_samples: 50000
